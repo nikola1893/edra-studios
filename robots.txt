@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nikola1893.github.io/edra-studios/sitemap.xml
