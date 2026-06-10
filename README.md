@@ -4,7 +4,7 @@ Official site for **Studios EDRA**, family-run holiday studios in Vourvourou, Si
 
 A single static page (`index.html` + `styles.css` + `app.js`) hosted on **GitHub Pages**. No build step, no backend, no dependencies. Booking works as: live availability calendar (read from a public Google Calendar) → guest sends a **request on WhatsApp** (the site pre-fills the message with dates, guests and notes) → owner confirms personally → guest **pays cash on arrival**.
 
-- **Live site:** https://nikola1893.github.io/edra-studios/ (until the custom domain is set up)
+- **Live site:** https://studiosedra.gr/ (the old https://nikola1893.github.io/edra-studios/ redirects there)
 - **Demo availability data:** append `?demo=1` to the URL to see the calendar with sample bookings.
 
 ---
@@ -38,7 +38,7 @@ The calendar on the site mirrors a Google Calendar the owner keeps. Until config
 3. **Get the Calendar ID** — calendar *Settings → Integrate calendar → Calendar ID* (looks like `abc123…@group.calendar.google.com`). Put it in `EDRA_CONFIG.calendarId`.
 4. **Create an API key** — at [console.cloud.google.com](https://console.cloud.google.com): create a project → *APIs & Services → Enable APIs* → enable **Google Calendar API** → *Credentials → Create credentials → API key*. Then **restrict it**:
    - *API restrictions* → only **Google Calendar API**;
-   - *Application restrictions* → **Websites** → add `https://nikola1893.github.io/*` (and later `https://YOUR-DOMAIN/*`);
+   - *Application restrictions* → **Websites** → add `https://studiosedra.gr/*`;
    - optionally set a daily quota cap (Calendar API → Quotas) — a few thousand/day is plenty.
    Put the key in `EDRA_CONFIG.calendarApiKey`. The key is visible in the page source by design — restrictions above are what protect it; it can only read an already-public calendar.
 
@@ -75,13 +75,13 @@ The Maps listing for Studios EDRA currently links to a **Facebook profile** as i
 
 Honest expectations: that booking module on Google Maps/Travel **cannot be triggered by any website**, no matter how good. It requires a live rates/availability feed into Google's Hotel Center via a **connectivity partner** (channel managers like Lodgify, Hostaway, Rentals United, ~€12–30/month) — and EU Digital-Markets-Act changes have made those modules less prominent in Greece anyway. There is also Google's [vacation rental interest form](https://services.google.com/fb/forms/googlevacationrentalsinterestform/) (free to file, no guarantee). What this site **does** achieve: the official-site link on the Maps listing, proper `LodgingBusiness` structured data, organic search presence, and its own prominent "Check availability" flow that converts without commissions.
 
-## 4. Custom domain (when bought)
+## 4. Custom domain — `studiosedra.gr` (bought at papaki.gr, June 2026)
 
-1. Buy a domain (e.g. `studios-edra.com`).
-2. DNS at the registrar: `www` **CNAME** → `nikola1893.github.io`; apex (`@`) **A records** → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-3. Repo → *Settings → Pages → Custom domain* → enter `www.studios-edra.com`, wait for the certificate, tick **Enforce HTTPS**. (This creates a `CNAME` file in the repo — that's expected.)
-4. **Search-replace** `https://nikola1893.github.io/edra-studios/` with `https://www.studios-edra.com/` in: `index.html` (canonical, og:url, og:image, JSON-LD, `EDRA_CONFIG.siteUrl`), `robots.txt`, `sitemap.xml`, `404.html` (home link), this README.
-5. Update the **API key website restriction** (step 1.4) and the **GBP website field** (step 3.2), and re-verify in Search Console.
+The site lives at **https://studiosedra.gr/**; `www.studiosedra.gr` and the old `nikola1893.github.io/edra-studios` URL redirect there automatically.
+
+- DNS at papaki: apex (`@`) **A records** → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` **CNAME** → `nikola1893.github.io`.
+- The repo's `CNAME` file + the Pages *Custom domain* setting hold the domain; **Enforce HTTPS** is on (GitHub auto-issues the Let's Encrypt certificate).
+- If the domain ever changes: search-replace `https://studiosedra.gr/` in `index.html` (canonical, og:url, og:image, JSON-LD, `EDRA_CONFIG.siteUrl`), `robots.txt`, `sitemap.xml`, `404.html`, this README; update `CNAME`, the Pages setting, the **API key website restriction** (step 1.4) and the **GBP website field** (step 3.2), and re-verify in Search Console.
 
 ## 5. Day-to-day editing
 
