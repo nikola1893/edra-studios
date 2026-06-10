@@ -281,7 +281,6 @@
         datesEl.textContent = "";
       }
     }
-    updateWhatsApp();
     renderCal();
   }
 
@@ -426,6 +425,7 @@
   function waMessage() {
     var name = (document.getElementById("bf-name") || {}).value || "";
     var guests = (document.getElementById("guests") || {}).value || "";
+    var note = ((document.getElementById("bf-msg") || {}).value || "").trim();
     var msg;
     if (cal.selStart && cal.selEnd) {
       var n = nightsBetween(cal.selStart, cal.selEnd);
@@ -436,14 +436,13 @@
       msg = "Hello Studios EDRA! I'd like to ask about availability" + (guests ? " for " + guests + " guests" : "") + ".";
     }
     if (name) msg += " My name is " + name + ".";
+    if (note) msg += "\n\n" + note;
     return msg;
   }
 
-  function updateWhatsApp() {
-    var link = document.getElementById("wa-link");
-    if (!link) return;
+  function waUrl() {
     var num = CFG.whatsappNumber || "38975230565";
-    link.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(waMessage());
+    return "https://wa.me/" + num + "?text=" + encodeURIComponent(waMessage());
   }
 
   try {
@@ -452,12 +451,9 @@
       var ci = document.getElementById("checkin");
       var co = document.getElementById("checkout");
       var status = document.getElementById("form-status");
-      var keyInput = form.querySelector('input[name="access_key"]');
 
       if (ci) ci.min = TODAY;
       if (co) co.min = addDays(TODAY, 1);
-
-      if (CFG.web3formsKey && keyInput) keyInput.value = CFG.web3formsKey;
 
       function manualDates() {
         var a = ci && ci.value, b = co && co.value;
@@ -469,11 +465,6 @@
       if (ci) ci.addEventListener("change", manualDates);
       if (co) co.addEventListener("change", manualDates);
 
-      ["bf-name", "guests"].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) el.addEventListener("input", updateWhatsApp);
-      });
-
       form.addEventListener("submit", function (e) {
         e.preventDefault();
 
@@ -484,47 +475,13 @@
           return;
         }
 
-        if (!CFG.web3formsKey) {
-          if (status) {
-            status.className = "form-status err";
-            status.textContent = "Email requests aren’t set up yet — please use the WhatsApp button instead (your dates are already in the message).";
-          }
-          return;
+        var win = window.open(waUrl(), "_blank", "noopener");
+        if (status) {
+          status.className = "form-status ok";
+          status.textContent = "WhatsApp is opening with your message ready — just press send. We reply personally, usually within a few hours.";
         }
-
-        var submitBtn = form.querySelector('button[type="submit"]');
-        if (submitBtn) submitBtn.disabled = true;
-        if (status) status.textContent = "Sending…";
-
-        var data = new FormData(form);
-        data.set("checkin", ci ? ci.value : "");
-        data.set("checkout", co ? co.value : "");
-
-        fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
-          .then(function (res) { return res.json().then(function (j) { return { ok: res.ok && j.success !== false, j: j }; }); })
-          .then(function (r) {
-            if (!r.ok) throw new Error((r.j && r.j.message) || "Submission failed");
-            if (status) {
-              status.className = "form-status ok";
-              status.textContent = "Request sent! We’ll get back to you personally, usually within a few hours.";
-              status.setAttribute("tabindex", "-1");
-              status.focus();
-            }
-            form.reset();
-            cal.selStart = null; cal.selEnd = null;
-            selectionChanged(true);
-          })
-          .catch(function (err) {
-            console.error("form:", err);
-            if (status) {
-              status.className = "form-status err";
-              status.textContent = "Couldn’t send right now — please use WhatsApp or call us instead.";
-            }
-          })
-          .finally(function () { if (submitBtn) submitBtn.disabled = false; });
+        if (!win) window.location.href = waUrl();
       });
-
-      updateWhatsApp();
     }
   } catch (e) { console.error("form:", e); }
 

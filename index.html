@@ -107,9 +107,8 @@
       /* OWNER TODO: Google Cloud API key restricted to the Calendar API
          + this website's domain (see README "Live availability") */
       calendarApiKey: "",
-      /* OWNER TODO: Web3Forms access key (free) — booking requests
-         arrive at the owner's email (see README "Booking requests") */
-      web3formsKey: "",
+      /* Booking requests arrive as WhatsApp messages to this number
+         (digits only, country code first — no "+", no spaces) */
       whatsappNumber: "38975230565",
       timezone: "Europe/Athens",
       monthsAhead: 12
@@ -364,7 +363,7 @@
       <div class="booking-how">
         <ol>
           <li><strong>Pick your dates</strong> on the calendar (booked nights are crossed out).</li>
-          <li><strong>Send a request</strong> — by form or straight on WhatsApp.</li>
+          <li><strong>Send the request on WhatsApp</strong> — the message is written for you; just press send.</li>
           <li><strong>We confirm personally</strong>, usually within a few hours. You pay <strong>in cash when you arrive</strong>. No card, no prepayment.</li>
         </ol>
       </div>
@@ -387,12 +386,9 @@
           <p class="cal-caption">The calendar is indicative — every booking is personally confirmed by us before it counts.</p>
         </div>
 
-        <form id="booking-form" class="booking-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="">
-          <input type="hidden" name="subject" value="Booking request — Studios EDRA website">
-          <input type="hidden" name="from_name" value="Studios EDRA website">
-          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-
+        <!-- No backend: submitting opens WhatsApp with the message pre-filled.
+             The action below is the no-JS fallback — it still opens the chat, just without text. -->
+        <form id="booking-form" class="booking-form" action="https://wa.me/38975230565" method="get" target="_blank">
           <h3 class="form-title">Send a booking request</h3>
 
           <div class="form-row form-row-2">
@@ -406,8 +402,8 @@
           <p class="form-dates" id="form-dates" aria-live="polite"></p>
 
           <div class="form-row form-row-2">
-            <label>Your name
-              <input type="text" id="bf-name" name="name" required autocomplete="name" placeholder="Maria K.">
+            <label>Your name <span class="opt">(optional)</span>
+              <input type="text" id="bf-name" name="name" autocomplete="name" placeholder="Maria K.">
             </label>
             <label>Guests
               <select id="guests" name="guests">
@@ -416,28 +412,19 @@
             </label>
           </div>
 
-          <div class="form-row form-row-2">
-            <label>Email
-              <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
-            </label>
-            <label>Phone / WhatsApp <span class="opt">(optional)</span>
-              <input type="tel" name="phone" autocomplete="tel" placeholder="+389 ...">
-            </label>
-          </div>
-
           <label>Message <span class="opt">(optional)</span>
-            <textarea name="message" rows="3" placeholder="Anything we should know — arrival time, kids, a boat you're towing..."></textarea>
+            <textarea id="bf-msg" name="message" rows="3" placeholder="Anything we should know — arrival time, kids, a boat you're towing..."></textarea>
           </label>
 
           <p class="form-note">This is a <strong>reservation request</strong> only — no charge, no card details.
+             The button opens <strong>WhatsApp</strong> with your message already written; you just press send.
              We confirm personally, and you pay <strong>cash on arrival</strong>.</p>
 
           <div class="form-actions">
-            <button class="btn btn-primary" type="submit">Send booking request</button>
-            <a class="btn btn-whatsapp" id="wa-link" href="https://wa.me/38975230565?text=Hello%20Studios%20EDRA!%20I%27d%20like%20to%20ask%20about%20availability%20for%20my%20dates." target="_blank" rel="noopener">
+            <button class="btn btn-whatsapp" type="submit">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.5-.3-3 .8.8-2.9-.3-.5A8 8 0 0 1 12 4zm-3 4.2c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2 0-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.3-1.5-.6-.6-1-1.3-1.2-1.6-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3.2-.5 0-.2 0-.3-.1-.5L9.6 8.6c-.2-.4-.4-.4-.6-.4z" fill="currentColor"/></svg>
-              Ask on WhatsApp
-            </a>
+              Send request on WhatsApp
+            </button>
           </div>
           <p class="form-alt">Prefer to talk? <a href="tel:+38975230565">+389 75 230 565</a></p>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>

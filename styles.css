@@ -719,8 +719,6 @@ a:hover { color: var(--terracotta); }
    but shouldn't leave a phantom gap on stacked mobile layouts */
 .form-dates:empty { min-height: 0; margin: 0; }
 
-.hp-field { position: absolute; left: -9999px; opacity: 0; }
-
 .form-note {
   font-size: .9rem;
   border-left: 3px solid var(--terracotta);

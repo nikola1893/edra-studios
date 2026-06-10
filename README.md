@@ -2,7 +2,7 @@
 
 Official site for **Studios EDRA**, family-run holiday studios in Vourvourou, Sithonia, Halkidiki, Greece.
 
-A single static page (`index.html` + `styles.css` + `app.js`) hosted on **GitHub Pages**. No build step, no backend, no dependencies. Booking works as: live availability calendar (read from a public Google Calendar) → guest sends a **request** (email form or WhatsApp) → owner confirms personally → guest **pays cash on arrival**.
+A single static page (`index.html` + `styles.css` + `app.js`) hosted on **GitHub Pages**. No build step, no backend, no dependencies. Booking works as: live availability calendar (read from a public Google Calendar) → guest sends a **request on WhatsApp** (the site pre-fills the message with dates, guests and notes) → owner confirms personally → guest **pays cash on arrival**.
 
 - **Live site:** https://nikola1893.github.io/edra-studios/ (until the custom domain is set up)
 - **Demo availability data:** append `?demo=1` to the URL to see the calendar with sample bookings.
@@ -23,7 +23,6 @@ Everything an owner must provide is marked with `OWNER TODO` comments in `index.
 | Amenities list accuracy | `index.html` → `#amenities` + JSON-LD `amenityFeature` (keep both in sync) | confirm |
 | Photo approval — confirm all photos are the owner's own uploads | `images/` | confirm |
 | Google Calendar ID + API key | `EDRA_CONFIG` in `index.html` (see below) | empty |
-| Web3Forms key + owner email | `EDRA_CONFIG` in `index.html` (see below) | empty |
 
 All site configuration lives in **one block**: `window.EDRA_CONFIG` near the top of `index.html`.
 
@@ -58,13 +57,11 @@ Create an **all-day event spanning check-in to check-out** as Google Calendar sh
 
 > **Note for the developer:** verify whether `events.list` returns busy blocks for a *free/busy-only* public calendar with an API key. If it returns nothing, switch the calendar to fully public with sanitized `Booked` titles.
 
-## 2. Booking requests by email (Web3Forms)
+## 2. Booking requests (WhatsApp)
 
-1. Go to [web3forms.com](https://web3forms.com), enter the **owner's email**, get a free **Access Key**.
-2. Put it in `EDRA_CONFIG.web3formsKey`.
-3. Test: submit the form on the live site; the request should arrive in the inbox (check spam the first time).
+**No setup needed — this works out of the box.** Submitting the booking form opens a WhatsApp chat with **+389 75 230 565**, with the guest's message already composed (dates, number of nights, guests, name, notes) — the guest just presses send. The owner receives it as an ordinary WhatsApp message. With JavaScript disabled the button still opens the chat, only without the pre-filled text.
 
-Until the key is set, the form politely refuses and points guests to WhatsApp (which always works — the WhatsApp button carries the chosen dates, guest count and name automatically).
+To change the number: edit `EDRA_CONFIG.whatsappNumber` in `index.html`, then search for `wa.me` and update the static links too (header, hero, the form's no-JS `action`).
 
 ## 3. Google Business Profile — make Google see this site (highest-value step)
 
