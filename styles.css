@@ -661,6 +661,13 @@ a:hover { color: var(--terracotta); }
   box-shadow: var(--shadow);
 }
 
+.form-title {
+  color: var(--sand);
+  font-size: 1.3rem;
+  letter-spacing: .03em;
+  margin-bottom: 1.1rem;
+}
+
 .booking-form label {
   display: block;
   font-size: .9rem;
@@ -674,6 +681,7 @@ a:hover { color: var(--terracotta); }
 .booking-form textarea {
   display: block;
   width: 100%;
+  min-height: 44px;
   margin-top: .35rem;
   padding: .65em .8em;
   border-radius: 6px;
@@ -683,6 +691,7 @@ a:hover { color: var(--terracotta); }
   color: var(--sand);
   font-family: var(--body);
   font-size: 1rem;
+  line-height: 1.4;
   color-scheme: dark;
 }
 .booking-form input::placeholder, .booking-form textarea::placeholder { color: rgba(250, 246, 238, .55); }
@@ -706,6 +715,9 @@ a:hover { color: var(--terracotta); }
   min-height: 1.4em;
   margin: -0.4rem 0 .8rem;
 }
+/* empty live region must stay rendered (not display:none) for screen readers,
+   but shouldn't leave a phantom gap on stacked mobile layouts */
+.form-dates:empty { min-height: 0; margin: 0; }
 
 .hp-field { position: absolute; left: -9999px; opacity: 0; }
 
@@ -721,6 +733,10 @@ a:hover { color: var(--terracotta); }
   flex-wrap: wrap;
   gap: .8rem;
   margin-top: 1.2rem;
+}
+@media (max-width: 540px) {
+  .form-actions { flex-direction: column; align-items: stretch; }
+  .form-actions .btn { justify-content: center; }
 }
 
 .form-alt { font-size: .92rem; margin-top: 1rem; opacity: .85; }
