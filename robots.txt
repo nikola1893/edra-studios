@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studiosedra.gr/sitemap.xml
+Sitemap: https://edra-studios.com/sitemap.xml
