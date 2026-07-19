@@ -15,7 +15,7 @@ Everything an owner must provide is marked with `OWNER TODO` comments in `index.
 
 | What | Where | Status |
 |---|---|---|
-| Studio names, capacities, **prices per night** | `index.html` → `#studios` section | placeholder |
+| **Prices per night** (studios sleep 3–4; no separate unit types on the site) | `index.html` → `#studios` section | placeholder |
 | Check-in / check-out times | `index.html` → FAQ + JSON-LD `checkinTime`/`checkoutTime` (currently 14:00/11:00) | confirm |
 | Climate fee amount | `index.html` → FAQ | confirm |
 | **AMA registration number** (ΑΜΑ — legally required on every advertising page in Greece) | `index.html` → footer | **required** |
